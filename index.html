@@ -13,10 +13,18 @@
             brand: {
               50: '#eff6ff',
               100: '#dbeafe',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-              900: '#0f172a'
+              600: '#006ce4',
+              700: '#0057b8',
+              800: '#003580',
+              900: '#00224f'
+            },
+            ota: {
+              navy: '#003580',
+              navyDark: '#00224f',
+              blue: '#006ce4',
+              blueHover: '#0057b8',
+              gold: '#febb02',
+              emerald: '#008234'
             }
           }
         }
@@ -47,32 +55,32 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+  <!-- Top Navigation Bar (Booking.com Deep Navy #003580) -->
+  <header class="bg-[#003580] text-white border-b border-[#00224f] sticky top-0 z-30">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-[#006ce4] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M9 9h2m2 0h2m-6 4h2m2 0h2m-4 8v-4h2v4" />
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 id="app-title" class="text-sm sm:text-base font-semibold tracking-tight truncate">HUST Hotel Booking System</h1>
-          <p id="app-subtitle" class="text-xs text-slate-400 truncate hidden sm:block">8-Step Reservation Workflow · Overbooking Control · Single-Hotel Demo</p>
+          <h1 id="app-title" class="text-sm sm:text-base font-bold tracking-tight truncate">HUST Hotel Booking System</h1>
+          <p id="app-subtitle" class="text-xs text-blue-200 truncate hidden sm:block">8-Step Reservation Workflow · Overbooking Control · Single-Hotel Demo</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- VI / EN Language Toggle (NFR-06) -->
-        <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700" role="group" aria-label="Language toggle">
+        <div class="inline-flex rounded-lg bg-[#00224f] p-0.5 border border-blue-800/80" role="group" aria-label="Language toggle">
           <button id="btn-lang-vi" type="button" onclick="setLang('vi')" class="px-2.5 py-1 text-xs font-medium rounded-md transition-colors">VI</button>
           <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 text-xs font-medium rounded-md transition-colors">EN</button>
         </div>
 
         <!-- Quick Role Switcher (NFR-03) -->
         <div class="flex items-center gap-1.5">
-          <label for="role-switcher" id="lbl-role" class="text-xs text-slate-400 hidden md:inline">Role:</label>
-          <select id="role-switcher" onchange="setRole(this.value)" class="bg-slate-800 text-slate-100 text-xs font-medium border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <label for="role-switcher" id="lbl-role" class="text-xs text-blue-200 hidden md:inline">Role:</label>
+          <select id="role-switcher" onchange="setRole(this.value)" class="bg-[#00224f] text-white text-xs font-medium border border-blue-800/80 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#febb02]">
             <option value="guest">Guest</option>
             <option value="agent">Travel Agent</option>
             <option value="staff">Reservation Staff</option>
@@ -83,7 +91,7 @@
         </div>
 
         <!-- Reset Demo Data -->
-        <button id="btn-reset-demo" type="button" onclick="resetDemoData()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <button id="btn-reset-demo" type="button" onclick="resetDemoData()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#00224f] hover:bg-blue-900 text-blue-100 border border-blue-800/80 transition-colors focus:outline-none focus:ring-2 focus:ring-[#febb02]">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15" />
           </svg>
@@ -244,7 +252,43 @@
           submitBooking: 'Confirm & Generate Booking Voucher (Step 5)',
           backToSearch: 'Edit Search',
           continueStep3: 'Continue to Step 3',
-          continueStep4: 'Continue to Step 4'
+          continueStep4: 'Continue to Step 4',
+          ota: {
+            propertyTitle: 'HUST Grand Hotel',
+            propertySub: 'Hai Bà Trưng District, Hanoi · 175 Rooms · Instant E-Voucher',
+            searchCta: 'Search',
+            catalogTitle: 'Available Room Types & Rate Plans',
+            catalogSub: 'Compare rooms side by side. Prices show total estimate for {qty} room(s) × {nights} night(s).',
+            popularBadge: 'Most Popular',
+            selectedBadge: 'Selected',
+            availLeft: '{n} rooms available',
+            scarcityLeft: 'Only {n} left on tightest night',
+            shortNight: 'Short by {n} on {date}',
+            upToGuests: 'Up to {n} guests',
+            perNight: '/ night',
+            totalForStay: 'Total for {nights} night(s)',
+            btnSelect: 'Select & Reserve',
+            btnSelected: 'Selected',
+            btnInspectShortfall: 'View Shortfall & Options',
+            btnViewNightly: 'Nightly Breakdown',
+            checkBreakfast: 'Daily breakfast buffet',
+            checkFlexible: 'Flexible date modification',
+            checkVip: 'Airport transfer priority & late check-out',
+            checkHold: 'Free hold until {time} or Guaranteed stay',
+            checkRoomOnly: 'Room only · Best base rate',
+            summaryTitle: 'Your Stay Summary',
+            summaryCheckIn: 'Check-in',
+            summaryCheckOut: 'Check-out',
+            summaryStay: 'Total stay',
+            summarySelection: 'Selected room & rate',
+            summaryPriceLabel: 'Price summary',
+            summaryNoPrepay: 'No online payment gateway required today',
+            summaryInstant: 'Instant confirmation voucher (FR-12)',
+            summaryPolicy: 'Hold until {time} (Non-guaranteed) or next-day check-out (Guaranteed)',
+            summaryCtaCheckout: 'Continue to Guest Details',
+            summaryCtaSubmit: 'Complete Reservation',
+            summaryShortHint: 'Selected room is short on 1+ nights. Pick an available room or alternative.'
+          }
         },
         staff: {
           heading: 'Reservation Staff Desk',
@@ -430,7 +474,43 @@
           submitBooking: 'Xác nhận & Lập phiếu đặt phòng (Bước 5)',
           backToSearch: 'Sửa tìm kiếm',
           continueStep3: 'Tiếp tục Bước 3',
-          continueStep4: 'Tiếp tục Bước 4'
+          continueStep4: 'Tiếp tục Bước 4',
+          ota: {
+            propertyTitle: 'Khách sạn HUST Grand',
+            propertySub: 'Quận Hai Bà Trưng, Hà Nội · 175 phòng · Xác nhận điện tử ngay',
+            searchCta: 'Tìm phòng',
+            catalogTitle: 'So sánh Hạng phòng & Mức giá',
+            catalogSub: 'Hiển thị tổng giá dự kiến cho {qty} phòng × {nights} đêm lưu trú.',
+            popularBadge: 'Phổ biến nhất',
+            selectedBadge: 'Đang chọn',
+            availLeft: 'Còn {n} phòng trống',
+            scarcityLeft: 'Chỉ còn {n} phòng ở đêm cao điểm nhất',
+            shortNight: 'Thiếu {n} phòng đêm {date}',
+            upToGuests: 'Tối đa {n} khách',
+            perNight: '/ đêm',
+            totalForStay: 'Tổng cho {nights} đêm',
+            btnSelect: 'Chọn & Đặt phòng',
+            btnSelected: 'Đã chọn',
+            btnInspectShortfall: 'Xem phương án thay thế',
+            btnViewNightly: 'Xem bảng theo đêm',
+            checkBreakfast: 'Bao gồm buffet sáng hằng ngày',
+            checkFlexible: 'Hỗ trợ đổi lịch linh hoạt',
+            checkVip: 'Ưu tiên đón tiễn sân bay & trả phòng muộn',
+            checkHold: 'Giữ phòng đến {time} hoặc đặt có đảm bảo',
+            checkRoomOnly: 'Chỉ gồm tiền phòng · Giá cơ bản tốt nhất',
+            summaryTitle: 'Tóm tắt Chuyến đi',
+            summaryCheckIn: 'Nhận phòng',
+            summaryCheckOut: 'Trả phòng',
+            summaryStay: 'Thời gian lưu trú',
+            summarySelection: 'Hạng phòng & gói giá đang chọn',
+            summaryPriceLabel: 'Chi tiết giá dự kiến',
+            summaryNoPrepay: 'Không cần thanh toán qua cổng trực tuyến hôm nay',
+            summaryInstant: 'Nhận phiếu xác nhận điện tử ngay (FR-12)',
+            summaryPolicy: 'Giữ đến {time} (Không đảm bảo) hoặc check-out hôm sau (Có đảm bảo)',
+            summaryCtaCheckout: 'Tiếp tục nhập thông tin khách',
+            summaryCtaSubmit: 'Hoàn tất đặt phòng',
+            summaryShortHint: 'Hạng phòng đang chọn thiếu phòng ở ít nhất 1 đêm. Chọn phòng khác hoặc phương án thay thế.'
+          }
         },
         staff: {
           heading: 'Bàn làm việc Nhân viên Đặt phòng',
@@ -498,6 +578,13 @@
     // =========================================================================
     const STORAGE_KEY = 'hust_hotel_booking_v1';
 
+    const ROOM_META = {
+      Standard: { areaSqm: 28, bedEn: '1 Queen or 2 Twin Beds', bedVi: '1 Giường lớn hoặc 2 Giường đơn', viewEn: 'City View', viewVi: 'Hướng phố' },
+      Superior: { areaSqm: 34, bedEn: '1 King or 2 Twin Beds', bedVi: '1 Giường King hoặc 2 Giường đơn', viewEn: 'Balcony · City View', viewVi: 'Ban công · Hướng phố' },
+      Deluxe: { areaSqm: 45, bedEn: '1 King Bed + Sofa', bedVi: '1 Giường King + Sofa', viewEn: 'Panoramic View', viewVi: 'Toàn cảnh thành phố' },
+      Suite: { areaSqm: 72, bedEn: '1 King Bed + Living Room', bedVi: '1 Giường King + Phòng khách', viewEn: 'Corner Panoramic', viewVi: 'Góc toàn cảnh' }
+    };
+
     function buildSeedData() {
       return {
         policies: {
@@ -508,10 +595,10 @@
           cancelFeePercent: 20
         },
         roomTypes: [
-          { id: 'Standard', name: 'Standard', total: 100, outOfOrder: 2, basePrice: 1200000, capacity: 2, amenities: 'Wi-Fi, A/C, TV, City View' },
-          { id: 'Superior', name: 'Superior', total: 40, outOfOrder: 1, basePrice: 1800000, capacity: 2, amenities: 'Wi-Fi, A/C, Smart TV, Balcony' },
-          { id: 'Deluxe', name: 'Deluxe', total: 25, outOfOrder: 0, basePrice: 2500000, capacity: 3, amenities: 'Wi-Fi, Bathtub, King Bed, Lounge' },
-          { id: 'Suite', name: 'Suite', total: 10, outOfOrder: 0, basePrice: 4200000, capacity: 4, amenities: 'Living Room, Jacuzzi, Executive Butler' }
+          { id: 'Standard', name: 'Standard', total: 100, outOfOrder: 2, basePrice: 1200000, capacity: 2, areaSqm: 28, bedType: '1 Queen or 2 Twin Beds', amenities: 'Wi-Fi, A/C, TV, City View' },
+          { id: 'Superior', name: 'Superior', total: 40, outOfOrder: 1, basePrice: 1800000, capacity: 2, areaSqm: 34, bedType: '1 King or 2 Twin Beds', amenities: 'Wi-Fi, A/C, Smart TV, Balcony' },
+          { id: 'Deluxe', name: 'Deluxe', total: 25, outOfOrder: 0, basePrice: 2500000, capacity: 3, areaSqm: 45, bedType: '1 King Bed + Sofa', amenities: 'Wi-Fi, Bathtub, King Bed, Lounge' },
+          { id: 'Suite', name: 'Suite', total: 10, outOfOrder: 0, basePrice: 4200000, capacity: 4, areaSqm: 72, bedType: '1 King Bed + Living Room', amenities: 'Living Room, Jacuzzi, Executive Butler' }
         ],
         // Table 9 exact baseline metrics for Standard on 2026-11-12, 13, 14.
         // Note: Active seeded Standard bookings sum to 15 on 11-12, 15 on 11-13, 12 on 11-14.
@@ -861,9 +948,10 @@
       saveState();
       ui.wizardStep = 1;
       ui.search = { checkIn: '2026-11-12', nights: 3, roomType: 'Standard', qty: 15, guests: 30, source: 'Online' };
+      ui.bookingDraft.rateTier = 'standard';
       ui.availabilityCheck = null;
       ui.sc02Result = null;
-      runStep2Check(false);
+      runStep2Check(false, false);
       showToast(t('resetSuccess'), 'info');
       render();
     }
@@ -1163,6 +1251,28 @@
     function selectRateTier(tierId) {
       ui.bookingDraft.rateTier = tierId;
       render();
+    }
+
+    function selectRoomAndRate(roomTypeId, rateTierId) {
+      ui.search.roomType = roomTypeId;
+      if (rateTierId) ui.bookingDraft.rateTier = rateTierId;
+      runStep2Check(false, false);
+      if (ui.availabilityCheck && ui.availabilityCheck.available) {
+        ui.wizardStep = 4;
+        render();
+        setTimeout(() => document.getElementById('guest-checkout-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+      } else {
+        ui.wizardStep = 2;
+        render();
+        setTimeout(() => document.getElementById('nightly-availability-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+      }
+    }
+
+    function focusRoomNightlyTable(roomTypeId) {
+      ui.search.roomType = roomTypeId;
+      runStep2Check(false, false);
+      render();
+      setTimeout(() => document.getElementById('nightly-availability-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
     }
 
     function syncDraftInputs() {
@@ -1905,8 +2015,8 @@
 
       const btnVi = document.getElementById('btn-lang-vi');
       const btnEn = document.getElementById('btn-lang-en');
-      btnVi.className = `px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${ui.lang === 'vi' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'}`;
-      btnEn.className = `px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${ui.lang === 'en' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'}`;
+      btnVi.className = `px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${ui.lang === 'vi' ? 'bg-[#006ce4] text-white' : 'text-blue-200 hover:text-white'}`;
+      btnEn.className = `px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${ui.lang === 'en' ? 'bg-[#006ce4] text-white' : 'text-blue-200 hover:text-white'}`;
 
       const roleSel = document.getElementById('role-switcher');
       Array.from(roleSel.options).forEach(opt => {
@@ -1933,7 +2043,7 @@
           <button type="button" onclick="setTab('${tb.id}')"
             class="shrink-0 lg:w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-between gap-2 ${
               active
-                ? 'bg-blue-600 text-white'
+                ? 'bg-[#006ce4] text-white'
                 : recommended
                   ? 'text-slate-700 hover:bg-slate-100'
                   : 'text-slate-400 hover:bg-slate-50 hover:text-slate-600'
@@ -1950,27 +2060,58 @@
       `;
     }
 
+    const CHECK_SVG = `<svg class="w-3.5 h-3.5 text-[#008234] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
+    function renderRoomVisualSvg(roomId) {
+      // Crisp architectural geometry per room tier (zero cartoon illustrations or external broken URLs)
+      const palettes = {
+        Standard: { bg: 'bg-slate-100', stroke: '#334155', accent: '#006ce4' },
+        Superior: { bg: 'bg-blue-50', stroke: '#1e3a8a', accent: '#006ce4' },
+        Deluxe: { bg: 'bg-sky-50', stroke: '#0c4a6e', accent: '#0284c7' },
+        Suite: { bg: 'bg-indigo-50', stroke: '#1e1b4b', accent: '#003580' }
+      };
+      const p = palettes[roomId] || palettes.Standard;
+      return `
+        <div class="w-full sm:w-36 h-24 sm:h-auto rounded-lg ${p.bg} border border-slate-200/80 flex flex-col items-center justify-center p-3 shrink-0">
+          <svg class="w-10 h-10" fill="none" stroke="${p.stroke}" stroke-width="1.5" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="4" y="13" width="24" height="11" rx="2" />
+            <path d="M4 19h24M8 13V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+            <rect x="9" y="10" width="5" height="3" rx="0.8" stroke="${p.accent}" />
+            <rect x="18" y="10" width="5" height="3" rx="0.8" stroke="${p.accent}" />
+            <path d="M7 24v2M25 24v2" stroke-linecap="round" />
+          </svg>
+          <span class="mt-1.5 text-[11px] font-semibold text-slate-700 tracking-wide uppercase">${esc(roomId)}</span>
+        </div>
+      `;
+    }
+
     function renderBookingFlow() {
       const isVi = ui.lang === 'vi';
+      const isGuest = ui.role === 'guest';
       const steps = t('steps');
       const s = ui.search;
       const d = ui.bookingDraft;
+      const av = ui.availabilityCheck;
+      const selectedRt = state.roomTypes.find(r => r.id === s.roomType) || state.roomTypes[0];
+      const tiers = t('booking.tiers');
+      const selectedTier = tiers.find(x => x.id === d.rateTier) || tiers[0];
+      const checkOutDate = addDays(s.checkIn, s.nights);
 
       // Stepper bar (SC-04: <= 5 steps)
       const stepperHtml = `
-        <ol class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+        <ol class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
           ${steps.map((label, idx) => {
             const num = idx + 1;
             const current = ui.wizardStep === num;
             const done = ui.wizardStep > num;
             return `
               <li class="px-3 py-2 rounded-lg border text-xs font-medium flex items-center gap-2 ${
-                current ? 'bg-blue-50 border-blue-300 text-blue-800'
+                current ? 'bg-blue-50 border-[#006ce4]/50 text-[#003580]'
                 : done ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-white border-slate-200 text-slate-500'
               }">
                 <span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold shrink-0 ${
-                  current ? 'bg-blue-600 text-white' : done ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+                  current ? 'bg-[#006ce4] text-white' : done ? 'bg-[#008234] text-white' : 'bg-slate-200 text-slate-600'
                 }">${done ? '✓' : num}</span>
                 <span class="truncate">${esc(label.replace(/^\d+\.\s*/, ''))}</span>
               </li>
@@ -1979,34 +2120,47 @@
         </ol>
       `;
 
-      // Presets bar
-      const presetsHtml = `
-        <div class="mb-5 p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-600 mr-1">${esc(t('presets.title'))}</span>
-          <button type="button" onclick="applyPreset('table9')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200">${esc(t('presets.table9'))}</button>
-          <button type="button" onclick="applyPreset('lan')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">${esc(t('presets.lan'))}</button>
-          <button type="button" onclick="applyPreset('blacklist')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-red-50 hover:bg-red-100 text-red-800 border border-red-200">${esc(t('presets.blacklist'))}</button>
-        </div>
-      `;
-
-      // Agent Allotment quick banner when in agent role
-      const agentBanner = ui.role === 'agent' ? `
-        <div class="mb-5 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <strong>${isVi ? 'Quỹ phòng Đại lý (FR-03 / BR-09):' : 'Travel Agent Contracts (FR-03 / BR-09):'}</strong>
-            ${state.agents.map(a => `${esc(a.name)} [${esc(a.contractType)} · ${esc(a.roomType)} · ${a.contractType === 'Allotment' ? a.quota + ' rooms' : 'Unlimited'} · ${esc(a.status)}]`).join(' | ')}
-          </div>
-        </div>
-      ` : '';
-
-      // Step 1 Search Form
+      // Gold-framed Booking.com Search Bar (Guest) / Structured Search Bar (Staff/Agent)
       const roomOpts = state.roomTypes.map(r =>
         `<option value="${esc(r.id)}" ${s.roomType === r.id ? 'selected' : ''}>${esc(r.name)} · ${formatVND(r.basePrice)}</option>`
       ).join('');
       const sources = ['Online', 'Phone', 'Email', 'Walk-in', 'Fax', 'Agent Allotment', 'Agent Free Sale'];
       const sourceOpts = sources.map(src => `<option value="${esc(src)}" ${s.source === src ? 'selected' : ''}>${esc(src)}</option>`).join('');
 
-      const step1Html = `
+      const step1Html = isGuest ? `
+        <section class="mb-4">
+          <form id="step1-form" onsubmit="event.preventDefault(); runStep2Check(true);" class="bg-[#febb02] p-1.5 rounded-xl">
+            <input id="inp-source" type="hidden" value="${esc(s.source)}" />
+            <div class="grid grid-cols-6 lg:grid-cols-12 gap-1.5">
+              <div class="col-span-6 sm:col-span-3 lg:col-span-2 bg-white rounded-lg px-3 py-2">
+                <label for="inp-checkin" class="block text-[11px] font-semibold text-slate-500">${esc(t('booking.checkIn'))}</label>
+                <input id="inp-checkin" type="date" value="${esc(s.checkIn)}" class="w-full text-sm font-medium text-slate-900 tabular-nums focus:outline-none mt-0.5 bg-transparent" />
+              </div>
+              <div class="col-span-6 sm:col-span-3 lg:col-span-3 bg-white rounded-lg px-3 py-2">
+                <label for="inp-roomtype" class="block text-[11px] font-semibold text-slate-500">${esc(t('booking.roomType'))}</label>
+                <select id="inp-roomtype" class="w-full text-sm font-medium text-slate-900 focus:outline-none mt-0.5 bg-transparent">${roomOpts}</select>
+              </div>
+              <div class="col-span-2 sm:col-span-2 lg:col-span-1 bg-white rounded-lg px-3 py-2">
+                <label for="inp-nights" class="block text-[11px] font-semibold text-slate-500">${esc(t('booking.nights'))}</label>
+                <input id="inp-nights" type="number" min="1" max="30" value="${esc(s.nights)}" class="w-full text-sm font-medium text-slate-900 tabular-nums focus:outline-none mt-0.5 bg-transparent" />
+              </div>
+              <div class="col-span-2 sm:col-span-2 lg:col-span-2 bg-white rounded-lg px-3 py-2">
+                <label for="inp-qty" class="block text-[11px] font-semibold text-slate-500 truncate">${esc(t('booking.qty'))}</label>
+                <input id="inp-qty" type="number" min="1" max="100" value="${esc(s.qty)}" class="w-full text-sm font-medium text-slate-900 tabular-nums focus:outline-none mt-0.5 bg-transparent" />
+              </div>
+              <div class="col-span-2 sm:col-span-2 lg:col-span-2 bg-white rounded-lg px-3 py-2">
+                <label for="inp-guests" class="block text-[11px] font-semibold text-slate-500 truncate">${esc(t('booking.guests'))}</label>
+                <input id="inp-guests" type="number" min="1" max="300" value="${esc(s.guests)}" class="w-full text-sm font-medium text-slate-900 tabular-nums focus:outline-none mt-0.5 bg-transparent" />
+              </div>
+              <div class="col-span-6 lg:col-span-2 flex">
+                <button type="submit" class="w-full rounded-lg bg-[#006ce4] hover:bg-[#0057b8] text-white font-semibold text-sm px-4 py-2.5 transition-colors focus:outline-none focus:ring-2 focus:ring-white">
+                  ${esc(t('booking.ota.searchCta'))}
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      ` : `
         <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 mb-5">
           <form id="step1-form" onsubmit="event.preventDefault(); runStep2Check(true);" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-12 gap-3 items-end">
             <div class="lg:col-span-2">
@@ -2034,7 +2188,7 @@
               <select id="inp-source" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm">${sourceOpts}</select>
             </div>
             <div class="col-span-2 sm:col-span-3 lg:col-span-12 flex justify-end pt-1">
-              <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-[#006ce4] hover:bg-[#0057b8] focus:outline-none focus:ring-2 focus:ring-blue-500">
                 ${esc(t('booking.btnCheck'))}
               </button>
             </div>
@@ -2042,16 +2196,140 @@
         </section>
       `;
 
-      // Step 2 Availability Breakdown Table
+      // Presets bar (tucked cleanly under search)
+      const presetsHtml = `
+        <div class="mb-5 flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-slate-500">${esc(t('presets.title'))}</span>
+          <button type="button" onclick="applyPreset('table9')" class="px-2.5 py-1 rounded-full font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors">${esc(t('presets.table9'))}</button>
+          <button type="button" onclick="applyPreset('lan')" class="px-2.5 py-1 rounded-full font-medium bg-blue-50 hover:bg-blue-100 text-[#003580] border border-blue-200 transition-colors">${esc(t('presets.lan'))}</button>
+          <button type="button" onclick="applyPreset('blacklist')" class="px-2.5 py-1 rounded-full font-medium bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 transition-colors">${esc(t('presets.blacklist'))}</button>
+        </div>
+      `;
+
+      // Agent Allotment quick banner when in agent role
+      const agentBanner = ui.role === 'agent' ? `
+        <div class="mb-5 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <strong>${isVi ? 'Quỹ phòng Đại lý (FR-03 / BR-09):' : 'Travel Agent Contracts (FR-03 / BR-09):'}</strong>
+            ${state.agents.map(a => `${esc(a.name)} [${esc(a.contractType)} · ${esc(a.roomType)} · ${a.contractType === 'Allotment' ? a.quota + ' rooms' : 'Unlimited'} · ${esc(a.status)}]`).join(' | ')}
+          </div>
+        </div>
+      ` : '';
+
+      // OTA 4-Room Comparison Catalog (Guest Role)
+      let otaCatalogHtml = '';
+      if (isGuest) {
+        const roomCards = state.roomTypes.map(rt => {
+          const check = checkAvailabilityRange(state, rt.id, s.checkIn, s.nights, s.qty);
+          const meta = ROOM_META[rt.id] || { areaSqm: 30, bedEn: '1 Queen Bed', bedVi: '1 Giường lớn', viewEn: 'City View', viewVi: 'Hướng phố' };
+          const isSelectedRoom = rt.id === s.roomType;
+          const firstShort = check.breakdown.find(n => !n.sufficient);
+          const isLowStock = check.available && check.minSellable <= Math.max(5, s.qty + 3);
+          const amenitiesList = String(rt.amenities || '').split(',').map(x => x.trim()).filter(Boolean);
+
+          const availPill = !check.available
+            ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">${esc(t('booking.ota.shortNight', { n: firstShort.shortfall, date: firstShort.date }))}</span>`
+            : isLowStock
+              ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">${esc(t('booking.ota.scarcityLeft', { n: check.minSellable }))}</span>`
+              : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-[#008234] border border-emerald-200">${esc(t('booking.ota.availLeft', { n: check.minSellable }))}</span>`;
+
+          const rateRows = tiers.map(tier => {
+            const unitPrice = Math.round(rt.basePrice * tier.mult);
+            const totalStay = unitPrice * s.qty * s.nights;
+            const isChosen = isSelectedRoom && d.rateTier === tier.id && check.available;
+            const perks = tier.id === 'standard'
+              ? [t('booking.ota.checkRoomOnly'), t('booking.ota.checkHold', { time: state.policies.holdUntilTime })]
+              : tier.id === 'flex'
+                ? [t('booking.ota.checkBreakfast'), t('booking.ota.checkFlexible'), t('booking.ota.checkHold', { time: state.policies.holdUntilTime })]
+                : [t('booking.ota.checkBreakfast'), t('booking.ota.checkVip'), t('booking.ota.checkHold', { time: state.policies.holdUntilTime })];
+
+            return `
+              <div class="p-3.5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isChosen ? 'bg-blue-50/60' : 'hover:bg-slate-50/70'} transition-colors">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-semibold text-slate-900">${esc(tier.name)}</span>
+                    ${tier.id === 'flex' ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#febb02]/25 text-amber-950 border border-[#febb02]/60">${esc(t('booking.ota.popularBadge'))}</span>` : ''}
+                  </div>
+                  <ul class="mt-1.5 space-y-1">
+                    ${perks.map(pk => `<li class="flex items-center gap-1.5 text-xs text-slate-600">${CHECK_SVG}<span>${esc(pk)}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                  <div class="sm:text-right tabular-nums">
+                    <div class="text-base font-bold text-slate-900">${formatVND(totalStay)}</div>
+                    <div class="text-[11px] text-slate-500">${formatVND(unitPrice)} ${esc(t('booking.ota.perNight'))} · ${esc(t('booking.ota.totalForStay', { nights: s.nights }))}</div>
+                  </div>
+                  ${check.available ? `
+                    <button type="button" onclick="selectRoomAndRate('${esc(rt.id)}', '${esc(tier.id)}')"
+                      class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                        isChosen
+                          ? 'bg-[#003580] text-white'
+                          : 'bg-[#006ce4] hover:bg-[#0057b8] text-white'
+                      }">
+                      ${isChosen ? esc(t('booking.ota.btnSelected')) + ' ✓' : esc(t('booking.ota.btnSelect'))}
+                    </button>
+                  ` : `
+                    <button type="button" onclick="focusRoomNightlyTable('${esc(rt.id)}')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 whitespace-nowrap">
+                      ${esc(t('booking.ota.btnInspectShortfall'))}
+                    </button>
+                  `}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="bg-white rounded-xl border ${isSelectedRoom ? 'border-[#006ce4] ring-1 ring-[#006ce4]/30' : 'border-slate-200'} overflow-hidden">
+              <div class="p-4 flex flex-col sm:flex-row gap-4">
+                ${renderRoomVisualSvg(rt.id)}
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="text-base font-bold text-[#003580]">${esc(rt.name)}</h4>
+                        ${isSelectedRoom ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#006ce4] border border-blue-200">${esc(t('booking.ota.selectedBadge'))}</span>` : ''}
+                      </div>
+                      <p class="text-xs text-slate-600 mt-1 tabular-nums">
+                        ${meta.areaSqm} m² · ${esc(isVi ? meta.bedVi : meta.bedEn)} · ${esc(t('booking.ota.upToGuests', { n: rt.capacity }))}
+                      </p>
+                    </div>
+                    <div class="flex flex-col items-start sm:items-end gap-1.5">
+                      ${availPill}
+                      <button type="button" onclick="focusRoomNightlyTable('${esc(rt.id)}')" class="text-[11px] font-medium text-[#006ce4] hover:underline">
+                        ${esc(t('booking.ota.btnViewNightly'))}
+                      </button>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 flex flex-wrap gap-1.5">
+                    ${amenitiesList.map(am => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${esc(am)}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="bg-slate-50/40">${rateRows}</div>
+            </article>
+          `;
+        }).join('');
+
+        otaCatalogHtml = `
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900">${esc(t('booking.ota.catalogTitle'))}</h3>
+              <span class="text-xs text-slate-500 tabular-nums">${esc(t('booking.ota.catalogSub', { qty: s.qty, nights: s.nights }))}</span>
+            </div>
+            ${roomCards}
+          </section>
+        `;
+      }
+
+      // Step 2 Availability Breakdown Table (Role-aware: 5-metric Guest table vs Staff overbooking breakdown)
       let step2Html = '';
-      const av = ui.availabilityCheck;
       if (av) {
-        const isGuest = ui.role === 'guest';
         const rate = state.policies.overbookingRate;
         const rows = av.breakdown.map((n, idx) => {
           const appliedBuffer = Math.min(n.D, n.cap);
           const statusCell = n.sufficient
-            ? `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">${esc(t('booking.sufficient'))}</span>`
+            ? `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-[#008234] border border-emerald-200">${esc(t('booking.sufficient'))}</span>`
             : `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 border border-red-200">${esc(t('booking.shortBy', { n: n.shortfall }))}</span>`;
 
           if (isGuest) {
@@ -2076,7 +2354,7 @@
               <div class="text-[11px] text-slate-500">${esc(t('booking.vacantSub', { total: n.total, occ: n.occupied, booked: n.booked, ooo: n.outOfOrder }))}</div>
             </td>
             <td class="px-3 py-3 text-right">
-              <div class="font-semibold text-blue-700">+${appliedBuffer}</div>
+              <div class="font-semibold text-[#006ce4]">+${appliedBuffer}</div>
               <div class="text-[11px] text-slate-500">${esc(t('booking.bufferSub', { d: n.D, cap: n.cap, rate }))}</div>
             </td>
             <td class="px-3 py-3 text-right font-bold text-slate-900">${n.sellable}</td>
@@ -2090,12 +2368,11 @@
         if (av.available) {
           branchHtml = `
             <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-xs sm:text-sm text-emerald-900 font-medium">${esc(t('booking.branchAccept'))}</div>
-              ${ui.wizardStep < 3 ? `<button type="button" onclick="ui.wizardStep=3; render();" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-700 hover:bg-emerald-800 text-white">${esc(t('booking.continueStep3'))}</button>` : ''}
+              <div class="flex items-center gap-2 text-xs sm:text-sm text-[#008234] font-medium">${CHECK_SVG}<span>${esc(t('booking.branchAccept'))}</span></div>
+              ${!isGuest && ui.wizardStep < 3 ? `<button type="button" onclick="ui.wizardStep=3; render();" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#008234] hover:bg-emerald-800 text-white">${esc(t('booking.continueStep3'))}</button>` : ''}
             </div>
           `;
         } else {
-          // Compute real alternatives (FR-08)
           const firstShortIdx = av.breakdown.findIndex(n => !n.sufficient);
           const prefixBtn = firstShortIdx > 0
             ? `<button type="button" onclick="applyAlternative('prefix', ${firstShortIdx})" class="px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-300 hover:bg-slate-50 text-slate-800">${esc(t('booking.altBookPrefix', { n: firstShortIdx }))}</button>`
@@ -2151,9 +2428,9 @@
         `;
 
         step2Html = `
-          <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 mb-5">
+          <section id="nightly-availability-card" class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 class="text-sm font-semibold text-slate-900">${esc(t('booking.formulaTitle'))}</h3>
+              <h3 class="text-sm font-semibold text-slate-900">${esc(t('booking.formulaTitle'))} · <span class="text-[#006ce4]">${esc(selectedRt.name)}</span></h3>
               ${isGuest ? '' : `<span class="text-xs text-slate-500">${esc(t('booking.formulaLegend', { rate: state.policies.overbookingRate }))}</span>`}
             </div>
             <div class="overflow-x-auto border border-slate-200 rounded-lg">
@@ -2169,23 +2446,21 @@
         `;
       }
 
-      // Step 3 Rate Tier Selection
+      // Step 3 Rate Tier Selection (shown for non-Guest roles or when Guest manually steps into Step 3)
       let step3Html = '';
-      if (av && av.available && ui.wizardStep >= 3) {
-        const rt = state.roomTypes.find(r => r.id === s.roomType);
-        const tiers = t('booking.tiers');
+      if (!isGuest && av && av.available && ui.wizardStep >= 3) {
         step3Html = `
-          <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 mb-5">
+          <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 mt-5">
             <h3 class="text-sm font-semibold text-slate-900 mb-3">${esc(t('booking.rateTitle'))}</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               ${tiers.map(tier => {
                 const selected = d.rateTier === tier.id;
-                const price = Math.round(rt.basePrice * tier.mult);
+                const price = Math.round(selectedRt.basePrice * tier.mult);
                 return `
-                  <button type="button" onclick="selectRateTier('${esc(tier.id)}')" class="text-left p-3.5 rounded-xl border transition-colors ${selected ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500' : 'bg-white border-slate-200 hover:border-slate-300'}">
+                  <button type="button" onclick="selectRateTier('${esc(tier.id)}')" class="text-left p-3.5 rounded-xl border transition-colors ${selected ? 'bg-blue-50 border-[#006ce4] ring-1 ring-[#006ce4]' : 'bg-white border-slate-200 hover:border-slate-300'}">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs font-semibold text-slate-900">${esc(tier.name)}</span>
-                      <span class="text-xs font-bold text-blue-700 tabular-nums">${formatVND(price)}</span>
+                      <span class="text-xs font-bold text-[#006ce4] tabular-nums">${formatVND(price)}</span>
                     </div>
                     <p class="text-xs text-slate-500 mt-1">${esc(tier.desc)}</p>
                   </button>
@@ -2198,7 +2473,7 @@
             </div>
             ${ui.wizardStep === 3 ? `
               <div class="mt-4 flex justify-end">
-                <button type="button" onclick="ui.wizardStep=4; render();" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">${esc(t('booking.continueStep4'))}</button>
+                <button type="button" onclick="ui.wizardStep=4; render();" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-[#006ce4] hover:bg-[#0057b8]">${esc(t('booking.continueStep4'))}</button>
               </div>
             ` : ''}
           </section>
@@ -2213,8 +2488,8 @@
         const isGuaranteed = d.reservationType === 'Guaranteed';
 
         step4Html = `
-          <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-            <h3 class="text-sm font-semibold text-slate-900 mb-3">${esc(t('booking.guestTitle'))}</h3>
+          <section id="guest-checkout-card" class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 ${isGuest ? '' : 'mt-5'}">
+            <h3 class="text-base font-bold text-slate-900 mb-3">${esc(t('booking.guestTitle'))}</h3>
 
             ${blMatch ? `
               <div class="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-300 text-xs text-red-900 flex flex-wrap items-center justify-between gap-2">
@@ -2284,11 +2559,18 @@
                   <input id="inp-deposit" type="number" min="0" step="100000" value="${esc(d.depositAmount)}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums" />
                 </div>
               ` : ''}
+
+              ${isGuest ? `
+                <div class="sm:col-span-2 lg:col-span-3">
+                  <label class="block text-xs font-medium text-slate-600 mb-1">${esc(t('booking.specialReq'))}</label>
+                  <input id="inp-special-req" type="text" value="${esc(d.specialRequest)}" oninput="ui.bookingDraft.specialRequest=this.value" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+              ` : ''}
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <button type="button" onclick="ui.wizardStep=3; render();" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50">${esc(t('booking.backToSearch'))}</button>
-              <button type="button" onclick="submitBooking(false)" ${blMatch ? 'disabled' : ''} class="px-5 py-2 rounded-lg text-sm font-medium text-white ${blMatch ? 'bg-slate-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'}">
+              <button type="button" onclick="ui.wizardStep=2; render();" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50">${esc(t('booking.backToSearch'))}</button>
+              <button type="button" onclick="submitBooking(false)" ${blMatch ? 'disabled' : ''} class="px-5 py-2.5 rounded-lg text-sm font-semibold text-white ${blMatch ? 'bg-slate-300 cursor-not-allowed' : 'bg-[#006ce4] hover:bg-[#0057b8]'}">
                 ${esc(t('booking.submitBooking'))}
               </button>
             </div>
@@ -2296,18 +2578,114 @@
         `;
       }
 
-      return `
-        <div class="mb-4">
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">${esc(t('booking.heading'))}</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${esc(t('booking.sub'))}</p>
+      if (!isGuest) {
+        return `
+          <div class="mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">${esc(t('booking.heading'))}</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${esc(t('booking.sub'))}</p>
+          </div>
+          ${stepperHtml}
+          ${presetsHtml}
+          ${agentBanner}
+          ${step1Html}
+          ${step2Html}
+          ${step3Html}
+          ${step4Html}
+        `;
+      }
+
+      // Guest OTA Sticky Stay Summary Rail (Right Column on xl+, Compact Bottom Bar on mobile)
+      const estUnit = Math.round(selectedRt.basePrice * selectedTier.mult);
+      const estTotal = estUnit * s.qty * s.nights;
+      const isShortfall = av && !av.available;
+      const summaryCtaHtml = isShortfall
+        ? `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">${esc(t('booking.ota.summaryShortHint'))}</div>`
+        : ui.wizardStep >= 4
+          ? `<button type="button" onclick="submitBooking(false)" class="w-full py-2.5 px-4 rounded-lg bg-[#006ce4] hover:bg-[#0057b8] text-white text-sm font-semibold transition-colors">${esc(t('booking.ota.summaryCtaSubmit'))}</button>`
+          : `<button type="button" onclick="selectRoomAndRate('${esc(selectedRt.id)}', '${esc(selectedTier.id)}')" class="w-full py-2.5 px-4 rounded-lg bg-[#006ce4] hover:bg-[#0057b8] text-white text-sm font-semibold transition-colors">${esc(t('booking.ota.summaryCtaCheckout'))}</button>`;
+
+      const stickySummaryHtml = `
+        <aside class="xl:col-span-4 xl:sticky xl:top-20 space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="bg-[#003580] text-white px-4 py-3">
+              <h3 class="text-sm font-bold">${esc(t('booking.ota.summaryTitle'))}</h3>
+              <p class="text-xs text-blue-200 mt-0.5">${esc(t('booking.ota.propertyTitle'))}</p>
+            </div>
+            <div class="p-4 space-y-4 text-xs">
+              <div class="grid grid-cols-2 gap-3 pb-3 border-b border-slate-200 tabular-nums">
+                <div>
+                  <div class="text-slate-500">${esc(t('booking.ota.summaryCheckIn'))}</div>
+                  <div class="font-bold text-slate-900 text-sm mt-0.5">${esc(s.checkIn)}</div>
+                </div>
+                <div class="border-l border-slate-200 pl-3">
+                  <div class="text-slate-500">${esc(t('booking.ota.summaryCheckOut'))}</div>
+                  <div class="font-bold text-slate-900 text-sm mt-0.5">${esc(checkOutDate)}</div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pb-3 border-b border-slate-200">
+                <div class="text-slate-500">${esc(t('booking.ota.summarySelection'))}</div>
+                <div class="font-bold text-slate-900 text-sm tabular-nums">${esc(s.qty)} × ${esc(selectedRt.name)} · ${esc(s.nights)} ${isVi ? 'đêm' : 'night(s)'}</div>
+                <div class="text-slate-600">${esc(selectedTier.name)} · ${esc(s.guests)} ${isVi ? 'khách' : 'guests'}</div>
+              </div>
+
+              <div class="space-y-1.5 pb-3 border-b border-slate-200">
+                <div class="text-slate-500">${esc(t('booking.ota.summaryPriceLabel'))}</div>
+                <div class="flex items-baseline justify-between gap-2 tabular-nums">
+                  <span class="text-slate-600">${formatVND(estUnit)} × ${s.qty} × ${s.nights}</span>
+                  <span class="text-lg font-bold text-[#003580]">${formatVND(estTotal)}</span>
+                </div>
+              </div>
+
+              <ul class="space-y-1.5 text-slate-600">
+                <li class="flex items-start gap-2">${CHECK_SVG}<span>${esc(t('booking.ota.summaryInstant'))}</span></li>
+                <li class="flex items-start gap-2">${CHECK_SVG}<span>${esc(t('booking.ota.summaryNoPrepay'))}</span></li>
+                <li class="flex items-start gap-2">${CHECK_SVG}<span>${esc(t('booking.ota.summaryPolicy', { time: state.policies.holdUntilTime }))}</span></li>
+              </ul>
+
+              <div class="pt-1">${summaryCtaHtml}</div>
+            </div>
+          </div>
+        </aside>
+      `;
+
+      const mobileBottomBar = (!isShortfall && av && av.available) ? `
+        <div class="xl:hidden fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+          <div class="min-w-0 tabular-nums">
+            <div class="text-xs text-slate-500 truncate">${esc(s.qty)} × ${esc(selectedRt.name)} · ${esc(s.nights)}n</div>
+            <div class="text-base font-bold text-[#003580]">${formatVND(estTotal)}</div>
+          </div>
+          <button type="button" onclick="${ui.wizardStep >= 4 ? 'submitBooking(false)' : `selectRoomAndRate('${esc(selectedRt.id)}', '${esc(selectedTier.id)}')`}"
+            class="px-4 py-2 rounded-lg bg-[#006ce4] hover:bg-[#0057b8] text-white text-xs font-semibold shrink-0">
+            ${ui.wizardStep >= 4 ? esc(t('booking.ota.summaryCtaSubmit')) : esc(t('booking.ota.summaryCtaCheckout'))}
+          </button>
         </div>
-        ${stepperHtml}
-        ${presetsHtml}
-        ${agentBanner}
-        ${step1Html}
-        ${step2Html}
-        ${step3Html}
-        ${step4Html}
+      ` : '';
+
+      // Order left column intelligently: show Nightly Table first when shortfall (Table 9), else Room Catalog first
+      const mainColumnBlocks = isShortfall
+        ? `${step2Html}${otaCatalogHtml}${step4Html}`
+        : `${otaCatalogHtml}${step2Html}${step4Html}`;
+
+      return `
+        <div class="pb-16 xl:pb-0">
+          <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-bold text-[#003580]">${esc(t('booking.ota.propertyTitle'))}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${esc(t('booking.ota.propertySub'))}</p>
+            </div>
+          </div>
+          ${stepperHtml}
+          ${step1Html}
+          ${presetsHtml}
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+            <div class="xl:col-span-8 space-y-5 min-w-0">
+              ${mainColumnBlocks}
+            </div>
+            ${stickySummaryHtml}
+          </div>
+          ${mobileBottomBar}
+        </div>
       `;
     }
 
