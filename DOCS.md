@@ -30,7 +30,26 @@ Staff / Reception / Manager Loop
 
 ---
 
-## 2. Function Reference (`index.html`)
+## 2. Global Variables & Constants (`index.html`)
+
+| Variable | Type | Purpose & Usage |
+|---|---|---|
+| `I18N` | `const Object` | Bilingual UI dictionary (`en`, `vi`) read by `t(path, vars)` for roles, nav, booking steps, OTA labels, staff desk, reception, and manager console. |
+| `STORAGE_KEY` | `const String` | `localStorage` key `'hust_hotel_booking_v1'` used by `loadState()` and `saveState()`. |
+| `ROOM_META` | `const Object` | Static room metadata (`Standard`, `Superior`, `Deluxe`, `Suite`) with `areaSqm`, `bedEn`/`bedVi`, and `viewEn`/`viewVi` displayed in `renderBookingFlow()`. |
+| `state` | `let Object` | Persistent hotel state loaded via `loadState()`: `{ policies, roomTypes, nightlyLedger, agents, bookings, waitlist, blacklist, receptionMetrics, auditLogs }`. |
+| `ui` | `let Object` | Ephemeral UI session state: `{ lang, role, tab, wizardStep, search, availabilityCheck, bookingDraft, staffFilter, receptionDate, densityRoomType, sc02Result, sc02Running }`. |
+| `bookingMutex` | `const AsyncMutex` | Shared mutex lock protecting `submitBooking()` against concurrent over-selling (`NFR-02`). |
+| `CHECK_SVG` | `const String` | Reusable emerald (`#008234`) checkmark SVG snippet used in OTA rate cards, policy lists, and availability banners. |
+
+**`ui` Sub-objects:**
+- `ui.search`: `{ checkIn, nights, roomType, qty, guests, source }` (defaults to Table 9 scenario: `'2026-11-12'`, `3`, `'Standard'`, `15`, `30`, `'Online'`).
+- `ui.bookingDraft`: `{ rateTier, specialRequest, guestName, registrantName, guestType, phone, email, address, paymentUnit, reservationType, guaranteeMethod, cardInput, depositAmount }`.
+- `ui.staffFilter`: `{ query, date, status, sortBy }`.
+
+---
+
+## 3. Function Reference (`index.html`)
 
 ### State & Persistence
 | Function | Purpose & Usage |
@@ -120,7 +139,7 @@ Staff / Reception / Manager Loop
 
 ---
 
-## 3. Unit Tests (`tests/availability.test.js`)
+## 4. Unit Tests (`tests/availability.test.js`)
 
 Run with Node.js (no external packages required):
 
