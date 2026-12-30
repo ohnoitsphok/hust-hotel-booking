@@ -22,7 +22,7 @@ Guest / Agent Booking Flow (≤ 5 Steps)
 
 Staff / Reception / Manager Loop
   ├─ Staff: reconfirmBooking(), openModifyModal() -> confirmModifyBooking() (re-checks Step 2),
-  │         openCancelModal() -> confirmCancelBooking() (BR-10 fee + BR-07 waitlist alert),
+  │         openCancelModal() -> confirmCancelBooking() (B7.3 fee + B3.5 waitlist alert),
   │         simulate1800Cutoff(), sendReconfirmReminders(), convertWaitlistToBooking()
   ├─ Reception: logReceptionEvent('walkin' | 'early' | 'overstay' | 'noshow')
   └─ Manager/Admin: saveRoomInventory(), savePolicySettings(), toggleAgentStatus(), runConcurrencyTest50()
@@ -39,7 +39,7 @@ Staff / Reception / Manager Loop
 | `ROOM_META` | `const Object` | Static room metadata (`Standard`, `Superior`, `Deluxe`, `Suite`) with `areaSqm`, `bedEn`/`bedVi`, and `viewEn`/`viewVi` displayed in `renderBookingFlow()`. |
 | `state` | `let Object` | Persistent hotel state loaded via `loadState()`: `{ policies, roomTypes, nightlyLedger, agents, bookings, waitlist, blacklist, receptionMetrics, auditLogs }`. |
 | `ui` | `let Object` | Ephemeral UI session state: `{ lang, role, tab, wizardStep, search, availabilityCheck, bookingDraft, staffFilter, receptionDate, densityRoomType, sc02Result, sc02Running }`. |
-| `bookingMutex` | `const AsyncMutex` | Shared mutex lock protecting `submitBooking()` against concurrent over-selling (`NFR-02`). |
+| `bookingMutex` | `const AsyncMutex` | Shared mutex lock protecting `submitBooking()` against concurrent over-selling (`B4.1`). |
 | `CHECK_SVG` | `const String` | Reusable emerald (`#008234`) checkmark SVG snippet used in OTA rate cards, policy lists, and availability banners. |
 
 **`ui` Sub-objects:**
@@ -54,10 +54,10 @@ Staff / Reception / Manager Loop
 ### State & Persistence
 | Function | Purpose & Usage |
 |---|---|
-| `buildSeedData()` | Returns the initial Week 3 / Table 9 dataset (`policies`, 4 `roomTypes`, `nightlyLedger`, `agents`, 6 `bookings`, `waitlist`, `blacklist`, `receptionMetrics`, `auditLogs`). |
+| `buildSeedData()` | Returns the initial Demo Baseline / Table 9 dataset (`policies`, 4 `roomTypes`, `nightlyLedger`, `agents`, 6 `bookings`, `waitlist`, `blacklist`, `receptionMetrics`, `auditLogs`). |
 | `loadState()` | Reads and parses `localStorage['hust_hotel_booking_v1']`; falls back to `buildSeedData()` if missing or invalid. |
 | `saveState()` | Serializes `state` into `localStorage['hust_hotel_booking_v1']`. |
-| `resetDemoData()` | Restores `state` via `buildSeedData()`, resets `ui` wizard/search/SC-02 state, re-runs `runStep2Check(false, false)`, shows toast, and re-renders. |
+| `resetDemoData()` | Restores `state` via `buildSeedData()`, resets `ui` wizard/search/B4.1 state, re-runs `runStep2Check(false, false)`, shows toast, and re-renders. |
 
 ### Utilities & Formatting
 | Function | Purpose & Usage |
@@ -68,7 +68,7 @@ Staff / Reception / Manager Loop
 | `nowStamp()` | Returns current local timestamp formatted as `YYYY-MM-DD HH:MM`. |
 | `addDays(dateStr, days)` | Adds `days` to a `YYYY-MM-DD` UTC date string and returns `YYYY-MM-DD`. |
 | `getDatesBetween(checkIn, nights)` | Generates an array of `nights` consecutive `YYYY-MM-DD` stay dates starting at `checkIn` (minimum 1). |
-| `maskCardNumber(raw)` | Strips non-digits and returns `****-XXXX` using the last 4 digits (NFR-03 compliance; defaults to `****-0000`). |
+| `maskCardNumber(raw)` | Strips non-digits and returns `****-XXXX` using the last 4 digits (B4.3 compliance; defaults to `****-0000`). |
 
 ### Core Availability, Blacklist & Concurrency Engine
 | Function / Class | Purpose & Usage |
@@ -80,7 +80,7 @@ Staff / Reception / Manager Loop
 | `checkBlacklist(targetState, { name, phone, email })` | Matches guest name (case-insensitive), phone (ignoring spaces), or email (case-insensitive) against `targetState.blacklist`; returns matching entry or `null`. |
 | `addAuditLog(actor, action, detail)` | Prepends an entry to `state.auditLogs` (capped at 80 entries). |
 | `nextBookingNo()` | Scans `state.bookings` and returns the next sequential ID (`BK-2026-XXXX`). |
-| `AsyncMutex` (`runExclusive(task)`) | Promise-queue mutex ensuring sequential atomic execution for concurrent reservation checks (`bookingMutex`, `SC-02`). |
+| `AsyncMutex` (`runExclusive(task)`) | Promise-queue mutex ensuring sequential atomic execution for concurrent reservation checks (`bookingMutex`, `B4.1`). |
 
 ### Navigation & Guest Booking Flow
 | Function | Purpose & Usage |
@@ -96,18 +96,18 @@ Staff / Reception / Manager Loop
 | `selectRoomAndRate(roomTypeId, rateTierId)` | Selects room type and rate tier in one click, runs Step 2 check, and scrolls either to Step 4 checkout (`#guest-checkout-card`) or to the shortfall panel (`#nightly-availability-card`). |
 | `focusRoomNightlyTable(roomTypeId)` | Switches `ui.search.roomType`, recalculates Step 2 breakdown, renders, and scrolls to `#nightly-availability-card`. |
 | `syncDraftInputs()` | Reads current Step 3/4 DOM inputs (`#inp-*`) into `ui.bookingDraft`. |
-| `submitBooking(forceStaffOverride = false)` | Validates required `FR-02` fields, blocks blacklisted guests unless `forceStaffOverride` is true, acquires `bookingMutex`, re-verifies availability and Free Sale status, creates a `BK-2026-XXXX` booking with masked card (`NFR-03`) and `BR-05` reconfirm deadline, saves state, and opens `openEmailVoucherModal()`. |
+| `submitBooking(forceStaffOverride = false)` | Validates required `B1.2` fields, blocks blacklisted guests unless `forceStaffOverride` is true, acquires `bookingMutex`, re-verifies availability and Free Sale status, creates a `BK-2026-XXXX` booking with masked card (`B4.3`) and `B7.1` reconfirm deadline, saves state, and opens `openEmailVoucherModal()`. |
 
 ### Reservation Staff Desk Actions
 | Function | Purpose & Usage |
 |---|---|
 | `reconfirmBooking(bookingNo)` | Marks a booking `'Confirmed'` (`reconfirmed = true`), appends history, logs audit, saves, and renders. |
-| `simulate1800Cutoff()` | Releases all active `'Non-guaranteed'` bookings arriving on `ui.staffFilter.date || '2026-11-12'` as `'Expired (18:00 Cutoff)'`, logs audit, refreshes Step 2, and notifies if waiting guests match (`BR-07`). |
+| `simulate1800Cutoff()` | Releases all active `'Non-guaranteed'` bookings arriving on `ui.staffFilter.date || '2026-11-12'` as `'Expired (18:00 Cutoff)'`, logs audit, refreshes Step 2, and notifies if waiting guests match (`B3.5`). |
 | `sendReconfirmReminders()` | Appends `'Reminder Email Sent'` history entries to all active un-reconfirmed bookings, logs audit, and shows confirmation toast. |
 | `openModifyModal(bookingNo)` | Opens the Modify Booking modal prefilled with the booking's current dates, room type, quantity, and reservation type. |
-| `confirmModifyBooking(bookingNo)` | Reads modal fields, re-runs `checkAvailabilityRange(..., bookingNo)` excluding the current booking (`FR-15`), rejects with inline error if short, or updates rates/totals/status (`'Modified'`) and history. |
-| `openCancelModal(bookingNo)` | Opens the Cancel Booking modal displaying the `BR-10` cancellation fee (`cancelFeePercent` for Guaranteed, `0` for Non-guaranteed). |
-| `confirmCancelBooking(bookingNo, feeAmount)` | Sets status to `'Cancelled'`, records reason and fee in history, promotes matching `'Waiting'` waitlist entries to `'Notified'` (`BR-07`) when availability now fits, saves, and renders. |
+| `confirmModifyBooking(bookingNo)` | Reads modal fields, re-runs `checkAvailabilityRange(..., bookingNo)` excluding the current booking (`B7.2`), rejects with inline error if short, or updates rates/totals/status (`'Modified'`) and history. |
+| `openCancelModal(bookingNo)` | Opens the Cancel Booking modal displaying the `B7.3` cancellation fee (`cancelFeePercent` for Guaranteed, `0` for Non-guaranteed). |
+| `confirmCancelBooking(bookingNo, feeAmount)` | Sets status to `'Cancelled'`, records reason and fee in history, promotes matching `'Waiting'` waitlist entries to `'Notified'` (`B3.5`) when availability now fits, saves, and renders. |
 | `convertWaitlistToBooking(wlId)` | Verifies current availability for waitlist entry `wlId`, converts it into a new `BK-2026-XXXX` booking (`status: 'Converted'`), saves, and opens `openEmailVoucherModal()`. |
 | `addBlacklistEntry()` | Reads `#bl-new-*` inputs, prepends a new `BL-XX` entry to `state.blacklist`, logs audit, saves, and renders. |
 | `removeBlacklistEntry(id)` | Removes blacklist entry `id` from `state.blacklist`, logs audit, saves, and renders. |
@@ -115,18 +115,18 @@ Staff / Reception / Manager Loop
 ### Reception, Manager & Admin Actions
 | Function | Purpose & Usage |
 |---|---|
-| `logReceptionEvent(type, bookingNo = null)` | Logs `'walkin'`, `'early'` (also increments `nightlyLedger.Standard[date].earlyCheckout` for Step 2 `D`), `'overstay'`, or marks `bookingNo` as `'No-Show'` (`BR-01`). |
+| `logReceptionEvent(type, bookingNo = null)` | Logs `'walkin'`, `'early'` (also increments `nightlyLedger.Standard[date].earlyCheckout` for Step 2 `D`), `'overstay'`, or marks `bookingNo` as `'No-Show'` (`B4.2`). |
 | `saveRoomInventory()` | Saves `#inv-total-*`, `#inv-ooo-*`, and `#inv-price-*` per room type, logs audit, refreshes Step 2, and renders. |
 | `savePolicySettings()` | Saves overbooking rate (`0–50%`), hold cutoff time, group/individual reconfirm days, and cancel fee (`0–100%`), refreshes Step 2, and renders. |
-| `toggleAgentStatus(agentId)` | Toggles an agent contract between `'Active'` and `'Stopped'` (`BR-09`), logs audit, saves, and renders. |
-| `runConcurrencyTest50()` | Fires 50 simultaneous 1-room requests via `Promise.all` through an isolated `AsyncMutex` against Night 3 (`2026-11-14 Standard`) and stores `ui.sc02Result` proving 0 oversold rooms (`SC-02`) within 3000 ms (`NFR-01`). |
+| `toggleAgentStatus(agentId)` | Toggles an agent contract between `'Active'` and `'Stopped'` (`B2.3`), logs audit, saves, and renders. |
+| `runConcurrencyTest50()` | Fires 50 simultaneous 1-room requests via `Promise.all` through an isolated `AsyncMutex` against Night 3 (`2026-11-14 Standard`) and stores `ui.sc02Result` proving 0 oversold rooms (`B4.1`) within 3000 ms (`B4.1`). |
 
 ### Modals, Toasts & View Renderers
 | Function | Purpose & Usage |
 |---|---|
 | `openModal(html)` / `closeModal()` | Shows or hides `#modal-root` with `#modal-panel` content. |
-| `openEmailVoucherModal(bookingNo)` | Renders the printable `FR-12` booking confirmation voucher for `bookingNo`. |
-| `openHistoryModal(bookingNo)` | Renders the `FR-17` / `BR-06` audit and change timeline for `bookingNo`. |
+| `openEmailVoucherModal(bookingNo)` | Renders the printable `B5.1` booking confirmation voucher for `bookingNo`. |
+| `openHistoryModal(bookingNo)` | Renders the `B7.4` / `B7.4` audit and change timeline for `bookingNo`. |
 | `showToast(message, type = 'info')` | Displays a 4.5-second status toast (`'success'`, `'error'`, `'info'`) in `#toast-container`. |
 | `statusBadge(status)` | Returns localized status pill HTML for a booking or waitlist status. |
 | `renderNavigation()` | Updates header labels, `VI / EN` toggle buttons, role selector, sidebar navigation, and scope note. |
@@ -134,7 +134,7 @@ Staff / Reception / Manager Loop
 | `renderBookingFlow()` | Renders the active role's booking workflow (OTA 4-room catalog + sticky stay summary + 5-metric table for `Guest`, or structured Step 1–4 flow + overbooking breakdown for internal roles). |
 | `renderStaffDesk()` | Renders the searchable/sortable booking table, `18:00` cutoff / reminder triggers, waitlist panel, and blacklist manager. |
 | `renderReceptionView()` | Renders daily KPI cards and arrival/departure tables for `ui.receptionDate`. |
-| `renderManagerConsole()` | Renders the 30-day November 2026 room density grid, room inventory editor, policy configurator, `SC-02` test panel, agent contracts, and audit log. |
+| `renderManagerConsole()` | Renders the 30-day November 2026 room density grid, room inventory editor, policy configurator, `B4.1` test panel, agent contracts, and audit log. |
 | `render()` | Re-renders `renderNavigation()` and the active tab (`booking`, `staff`, `reception`, or `manager`) into `#app-content`. |
 
 ---

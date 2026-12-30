@@ -71,13 +71,13 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- VI / EN Language Toggle (NFR-06) -->
+        <!-- VI / EN Language Toggle (UC1–UC5) -->
         <div class="inline-flex rounded-lg bg-[#00224f] p-0.5 border border-blue-800/80" role="group" aria-label="Language toggle">
           <button id="btn-lang-vi" type="button" onclick="setLang('vi')" class="px-2.5 py-1 text-xs font-medium rounded-md transition-colors">VI</button>
           <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 text-xs font-medium rounded-md transition-colors">EN</button>
         </div>
 
-        <!-- Quick Role Switcher (NFR-03) -->
+        <!-- Quick Role Switcher (B4.3) -->
         <div class="flex items-center gap-1.5">
           <label for="role-switcher" id="lbl-role" class="text-xs text-blue-200 hidden md:inline">Role:</label>
           <select id="role-switcher" onchange="setRole(this.value)" class="bg-[#00224f] text-white text-xs font-medium border border-blue-800/80 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#febb02]">
@@ -124,7 +124,7 @@
 
   <script>
     // =========================================================================
-    // 1. BILINGUAL I18N DICTIONARY (VI / EN - NFR-06)
+    // 1. BILINGUAL I18N DICTIONARY (VI / EN - UC1–UC5)
     // =========================================================================
     const I18N = {
       en: {
@@ -132,7 +132,7 @@
         appSubtitle: '8-Step Reservation Workflow · Overbooking Control · Single-Hotel Demo',
         roleLabel: 'Role:',
         resetDemo: 'Reset Demo Data',
-        resetSuccess: 'Demo data reset to Week 3 Report baseline (Table 9).',
+        resetSuccess: 'Demo data reset to Demo Baseline (Table 9).',
         roles: {
           guest: 'Guest',
           agent: 'Travel Agent',
@@ -146,8 +146,8 @@
           agent: 'Book for clients using hotel Allotment or Free Sale contracts.',
           staff: 'Handle reconfirmations, modifications, cancellations, 18:00 cutoff, waitlist & blacklist.',
           receptionist: 'View daily arrival/departure lists and log walk-ins, early check-outs, overstays, no-shows.',
-          manager: 'Inspect monthly room density, edit inventory & policies, and run SC-02 concurrency test.',
-          admin: 'Full system oversight, role accounts, policy settings, and NFR-04 audit log.'
+          manager: 'Inspect monthly room density, edit inventory & policies, and run B4.1 concurrency test.',
+          admin: 'Full system oversight, role accounts, policy settings, and B7.4 audit log.'
         },
         nav: {
           booking: 'Booking Flow (5 Steps)',
@@ -155,7 +155,7 @@
           reception: 'Reception Daily View',
           manager: 'Manager & Admin'
         },
-        scopeGuardrailTitle: 'Scope Guardrails (Week 3)',
+        scopeGuardrailTitle: 'Scope Guardrails (Demo)',
         scopeIncluded: 'Included: Step 2 formula, 18:00 auto-release, modify/cancel log, waitlist, blacklist, density map.',
         scopeExcluded: 'Excluded: Online payment gateways, CRS/GDS APIs, physical room check-in, SMS/push.',
         steps: [
@@ -218,14 +218,14 @@
           wlNamePlaceholder: 'Guest / Company Name',
           wlPhonePlaceholder: 'Phone',
           wlEmailPlaceholder: 'Email',
-          rateTitle: 'Step 3: Choose Rate Tier & Special Requests (FR-06, FR-07)',
+          rateTitle: 'Step 3: Choose Rate Tier & Special Requests (B3.2)',
           tiers: [
             { id: 'standard', name: 'Standard Room Only', mult: 1.0, desc: 'Base room rate without extras' },
             { id: 'flex', name: 'Flexible + Breakfast', mult: 1.15, desc: 'Daily breakfast buffet & flexible modification' },
             { id: 'vip', name: 'Executive Full Service', mult: 1.30, desc: 'Breakfast, airport pickup priority & late check-out' }
           ],
           specialReq: 'Special Requests (Non-smoking, extra bed, late arrival, etc.)',
-          guestTitle: 'Step 4: Guest Information & Guarantee (FR-02, BR-01–03, NFR-03)',
+          guestTitle: 'Step 4: Guest Information & Guarantee (B1.2, B4.2/B4.3)',
           guestName: 'Guest / Group Name *',
           registrantName: 'Registrant Name *',
           guestType: 'Guest Type',
@@ -236,18 +236,18 @@
           address: 'Address',
           paymentUnit: 'Payment / Billing Unit',
           resType: 'Reservation Type',
-          guaranteed: 'Guaranteed (Held until next-day check-out; BR-01)',
-          nonGuaranteed: 'Non-guaranteed (Auto-released at {time} on arrival day; BR-02)',
-          guaranteeMethod: 'Guarantee Method (BR-03)',
+          guaranteed: 'Guaranteed (Held until next-day check-out; B4.2)',
+          nonGuaranteed: 'Non-guaranteed (Auto-released at {time} on arrival day; B4.3)',
+          guaranteeMethod: 'Guarantee Method (B4.3)',
           methods: {
             'Deposit': 'Cash / Bank Deposit',
             'Prepaid': 'Prepayment',
-            'Credit Card': 'Credit Card (Masked only per NFR-03)',
+            'Credit Card': 'Credit Card (Masked only per B4.3)',
             'Agent Contract': 'Travel Agent / Corporate Contract'
           },
           cardNumber: 'Credit Card Number (auto-masked to ****-XXXX on save)',
           depositAmount: 'Guarantee / Deposit Amount (VND)',
-          blacklistAlertTitle: 'BLACKLIST WARNING (FR-10 / BR-08)',
+          blacklistAlertTitle: 'BLACKLIST WARNING (B3.1)',
           blacklistAlertDesc: 'Guest matches blacklist record: {reason}. Standard guest booking is blocked; Staff/Manager may review or reject.',
           submitBooking: 'Confirm & Generate Booking Voucher (Step 5)',
           backToSearch: 'Edit Search',
@@ -283,7 +283,7 @@
             summarySelection: 'Selected room & rate',
             summaryPriceLabel: 'Price summary',
             summaryNoPrepay: 'No online payment gateway required today',
-            summaryInstant: 'Instant confirmation voucher (FR-12)',
+            summaryInstant: 'Instant confirmation voucher (B5.1)',
             summaryPolicy: 'Hold until {time} (Non-guaranteed) or next-day check-out (Guaranteed)',
             summaryCtaCheckout: 'Continue to Guest Details',
             summaryCtaSubmit: 'Complete Reservation',
@@ -311,8 +311,8 @@
           btnCancel: 'Cancel',
           btnHistory: 'History',
           btnEmail: 'Voucher',
-          waitlistHeading: 'Priority Waitlist (FR-09 / BR-07)',
-          blacklistHeading: 'Blacklist Registry (FR-10 / BR-08)',
+          waitlistHeading: 'Priority Waitlist (B3.4/B3.5)',
+          blacklistHeading: 'Blacklist Registry (B3.1)',
           btnConvertWL: 'Convert to Booking',
           btnAddBL: 'Add to Blacklist',
           btnRemoveBL: 'Remove'
@@ -336,15 +336,15 @@
         },
         manager: {
           heading: 'Manager & Admin Operations Console',
-          sub: 'Monthly room density, room inventory, overbooking policy, agent contracts, SC-02 concurrency test & audit log.',
-          densityTitle: 'Monthly Room Density View — Nov 2026 (FR-13)',
-          inventoryTitle: 'Room Inventory & Base Rates (FR-20)',
-          policyTitle: 'Booking Policy Configurator (FR-05)',
-          agentsTitle: 'Agent Allotment & Free Sale Contracts (FR-03, BR-09)',
-          sc02Title: 'Concurrency Integrity Verification (SC-02 / NFR-02)',
+          sub: 'Monthly room density, room inventory, overbooking policy, agent contracts, B4.1 concurrency test & audit log.',
+          densityTitle: 'Monthly Room Density View — Nov 2026 (B6.1)',
+          inventoryTitle: 'Room Inventory & Base Rates (B2.1)',
+          policyTitle: 'Booking Policy Configurator (B2.4)',
+          agentsTitle: 'Agent Allotment & Free Sale Contracts (B2.3)',
+          sc02Title: 'Concurrency Integrity Verification (B4.1)',
           sc02Desc: 'Fires 50 simultaneous 1-room requests via Promise.all against Night 3 (2026-11-14 Standard) through an async transaction lock.',
           btnRunSc02: 'Run 50 Concurrent Requests Test',
-          auditTitle: 'System Audit & Change Log (NFR-04)',
+          auditTitle: 'System Audit & Change Log (B7.4)',
           saveInventory: 'Save Inventory',
           savePolicy: 'Save Policy'
         }
@@ -354,7 +354,7 @@
         appSubtitle: 'Quy trình đặt phòng 8 bước · Kiểm soát Overbooking · Demo 1 khách sạn',
         roleLabel: 'Vai trò:',
         resetDemo: 'Khôi phục dữ liệu mẫu',
-        resetSuccess: 'Đã khôi phục dữ liệu mẫu Báo cáo Tuần 3 (Bảng 9).',
+        resetSuccess: 'Đã khôi phục dữ liệu mẫu Demo Baseline (Bảng 9).',
         roles: {
           guest: 'Khách hàng',
           agent: 'Đại lý du lịch',
@@ -368,8 +368,8 @@
           agent: 'Đặt phòng hộ khách theo hợp đồng Allotment hoặc Free Sale.',
           staff: 'Xử lý khẳng định lại, sửa/hủy có kiểm tra phòng, cắt hạn 18:00, khách chờ & sổ đen.',
           receptionist: 'Xem danh sách khách đến/đi hằng ngày; ghi nhận vãng lai, trả sớm, quá hạn, no-show.',
-          manager: 'Theo dõi mật độ phòng theo tháng, sửa quỹ phòng, cấu hình chính sách & chạy test SC-02.',
-          admin: 'Giám sát toàn hệ thống, phân quyền vai trò, chính sách và nhật ký kiểm toán NFR-04.'
+          manager: 'Theo dõi mật độ phòng theo tháng, sửa quỹ phòng, cấu hình chính sách & chạy test B4.1.',
+          admin: 'Giám sát toàn hệ thống, phân quyền vai trò, chính sách và nhật ký kiểm toán B7.4.'
         },
         nav: {
           booking: 'Đặt phòng (5 bước)',
@@ -377,7 +377,7 @@
           reception: 'Lễ tân Hằng ngày',
           manager: 'Quản lý & Quản trị'
         },
-        scopeGuardrailTitle: 'Ranh giới phạm vi (Tuần 3)',
+        scopeGuardrailTitle: 'Ranh giới bản demo',
         scopeIncluded: 'Trong phạm vi: Công thức Bước 2, tự giải phóng 18:00, lịch sử sửa/hủy, khách chờ, sổ đen, mật độ tháng.',
         scopeExcluded: 'Ngoài phạm vi: Cổng thanh toán online, CRS/GDS, xếp phòng check-in/out, SMS/push.',
         steps: [
@@ -440,14 +440,14 @@
           wlNamePlaceholder: 'Tên khách / Đoàn',
           wlPhonePlaceholder: 'Số điện thoại',
           wlEmailPlaceholder: 'Email',
-          rateTitle: 'Bước 3: Chọn mức giá & Yêu cầu đặc biệt (FR-06, FR-07)',
+          rateTitle: 'Bước 3: Chọn mức giá & Yêu cầu đặc biệt (B3.2)',
           tiers: [
             { id: 'standard', name: 'Giá tiêu chuẩn', mult: 1.0, desc: 'Giá phòng cơ bản' },
             { id: 'flex', name: 'Linh hoạt + Ăn sáng', mult: 1.15, desc: 'Bao gồm buffet sáng & hỗ trợ đổi lịch' },
             { id: 'vip', name: 'Trọn gói Cao cấp', mult: 1.30, desc: 'Ăn sáng, ưu tiên đón tiễn & trả phòng muộn' }
           ],
           specialReq: 'Yêu cầu đặc biệt (Phòng không hút thuốc, giường phụ, đến muộn...)',
-          guestTitle: 'Bước 4: Thông tin khách & Hình thức đảm bảo (FR-02, BR-01–03, NFR-03)',
+          guestTitle: 'Bước 4: Thông tin khách & Hình thức đảm bảo (B1.2, B4.2/B4.3)',
           guestName: 'Tên khách / Tên đoàn *',
           registrantName: 'Người đăng ký *',
           guestType: 'Đối tượng khách',
@@ -458,18 +458,18 @@
           address: 'Địa chỉ',
           paymentUnit: 'Đơn vị thanh toán',
           resType: 'Loại đặt phòng',
-          guaranteed: 'Có đảm bảo (Giữ đến check-out ngày hôm sau; BR-01)',
-          nonGuaranteed: 'Không đảm bảo (Tự giải phóng lúc {time} ngày đến; BR-02)',
-          guaranteeMethod: 'Hình thức đảm bảo (BR-03)',
+          guaranteed: 'Có đảm bảo (Giữ đến check-out ngày hôm sau; B4.2)',
+          nonGuaranteed: 'Không đảm bảo (Tự giải phóng lúc {time} ngày đến; B4.3)',
+          guaranteeMethod: 'Hình thức đảm bảo (B4.3)',
           methods: {
             'Deposit': 'Đặt cọc tiền mặt / Chuyển khoản',
             'Prepaid': 'Thanh toán trước tiền phòng',
-            'Credit Card': 'Thẻ tín dụng (Chỉ lưu dạng che ****-XXXX theo NFR-03)',
+            'Credit Card': 'Thẻ tín dụng (Chỉ lưu dạng che ****-XXXX theo B4.3)',
             'Agent Contract': 'Hợp đồng Đại lý / Công ty'
           },
           cardNumber: 'Số thẻ tín dụng (tự động che thành ****-XXXX khi lưu)',
           depositAmount: 'Số tiền đặt cọc / đảm bảo (VNĐ)',
-          blacklistAlertTitle: 'CẢNH BÁO SỔ ĐEN (FR-10 / BR-08)',
+          blacklistAlertTitle: 'CẢNH BÁO SỔ ĐEN (B3.1)',
           blacklistAlertDesc: 'Khách trùng danh sách đen: {reason}. Khách tự đặt bị chặn; Nhân viên/Quản lý có thể từ chối hoặc xem xét.',
           submitBooking: 'Xác nhận & Lập phiếu đặt phòng (Bước 5)',
           backToSearch: 'Sửa tìm kiếm',
@@ -505,7 +505,7 @@
             summarySelection: 'Hạng phòng & gói giá đang chọn',
             summaryPriceLabel: 'Chi tiết giá dự kiến',
             summaryNoPrepay: 'Không cần thanh toán qua cổng trực tuyến hôm nay',
-            summaryInstant: 'Nhận phiếu xác nhận điện tử ngay (FR-12)',
+            summaryInstant: 'Nhận phiếu xác nhận điện tử ngay (B5.1)',
             summaryPolicy: 'Giữ đến {time} (Không đảm bảo) hoặc check-out hôm sau (Có đảm bảo)',
             summaryCtaCheckout: 'Tiếp tục nhập thông tin khách',
             summaryCtaSubmit: 'Hoàn tất đặt phòng',
@@ -533,8 +533,8 @@
           btnCancel: 'Hủy phiếu',
           btnHistory: 'Lịch sử',
           btnEmail: 'Thư XN',
-          waitlistHeading: 'Danh sách khách chờ ưu tiên (FR-09 / BR-07)',
-          blacklistHeading: 'Danh sách đen (FR-10 / BR-08)',
+          waitlistHeading: 'Danh sách khách chờ ưu tiên (B3.4/B3.5)',
+          blacklistHeading: 'Danh sách đen (B3.1)',
           btnConvertWL: 'Chuyển thành đặt phòng',
           btnAddBL: 'Thêm vào sổ đen',
           btnRemoveBL: 'Xóa'
@@ -559,14 +559,14 @@
         manager: {
           heading: 'Bảng điều khiển Quản lý & Quản trị viên',
           sub: 'Sơ đồ mật độ phòng tháng, quỹ phòng, chính sách overbooking, đại lý, kiểm thử 50 luồng đồng thời & nhật ký.',
-          densityTitle: 'Sơ đồ mật độ phòng theo tháng — Tháng 11/2026 (FR-13)',
-          inventoryTitle: 'Quản lý quỹ phòng & giá niêm yết (FR-20)',
-          policyTitle: 'Cấu hình chính sách đặt phòng (FR-05)',
-          agentsTitle: 'Hợp đồng đại lý Allotment & Free Sale (FR-03, BR-09)',
-          sc02Title: 'Kiểm chứng toàn vẹn giao dịch đồng thời (SC-02 / NFR-02)',
+          densityTitle: 'Sơ đồ mật độ phòng theo tháng — Tháng 11/2026 (B6.1)',
+          inventoryTitle: 'Quản lý quỹ phòng & giá niêm yết (B2.1)',
+          policyTitle: 'Cấu hình chính sách đặt phòng (B2.4)',
+          agentsTitle: 'Hợp đồng đại lý Allotment & Free Sale (B2.3)',
+          sc02Title: 'Kiểm chứng toàn vẹn giao dịch đồng thời (B4.1)',
           sc02Desc: 'Gửi đồng thời 50 yêu cầu (1 phòng/yêu cầu) qua Promise.all vào Đêm 3 (14/11 Standard) thông qua khóa giao dịch bất đồng bộ.',
           btnRunSc02: 'Chạy kiểm thử 50 yêu cầu đồng thời',
-          auditTitle: 'Nhật ký hệ thống & Thay đổi (NFR-04)',
+          auditTitle: 'Nhật ký hệ thống & Thay đổi (B7.4)',
           saveInventory: 'Lưu quỹ phòng',
           savePolicy: 'Lưu chính sách'
         }
@@ -574,7 +574,7 @@
     };
 
     // =========================================================================
-    // 2. PRE-SEEDED DATA (WEEK 3 REPORT & TABLE 9 SCENARIO)
+    // 2. PRE-SEEDED DATA (DEMO BASELINE, TABLE 9 SCENARIO)
     // =========================================================================
     const STORAGE_KEY = 'hust_hotel_booking_v1';
 
@@ -662,7 +662,7 @@
             createdBy: 'Online Web',
             history: [
               { action: 'Created', detail: '2 Standard (12/11–15/11), Guaranteed via Credit Card ****-4829', requestedBy: 'Nguyễn Thị Lan', staff: 'Online System', at: '2026-11-01 09:15' },
-              { action: 'Reconfirmed', detail: 'Guest reconfirmed 3 days prior to arrival (BR-05)', requestedBy: 'Nguyễn Thị Lan', staff: 'Minh Đỗ', at: '2026-11-09 14:20' }
+              { action: 'Reconfirmed', detail: 'Guest reconfirmed 3 days prior to arrival (B7.1)', requestedBy: 'Nguyễn Thị Lan', staff: 'Minh Đỗ', at: '2026-11-09 14:20' }
             ]
           },
           {
@@ -695,7 +695,7 @@
             createdAt: '2026-11-05T10:30:00',
             createdBy: 'Staff: Sơn Vũ',
             history: [
-              { action: 'Created', detail: '3 Standard (12/11–14/11), Non-guaranteed hold until 18:00 (BR-02)', requestedBy: 'Trần Văn Hùng', staff: 'Sơn Vũ', at: '2026-11-05 10:30' }
+              { action: 'Created', detail: '3 Standard (12/11–14/11), Non-guaranteed hold until 18:00 (B4.3)', requestedBy: 'Trần Văn Hùng', staff: 'Sơn Vũ', at: '2026-11-05 10:30' }
             ]
           },
           {
@@ -828,7 +828,7 @@
             createdBy: 'Online Web',
             history: [
               { action: 'Created', detail: '2 Standard (12/11–15/11), Guaranteed via Prepayment', requestedBy: 'Hoàng Gia Bảo', staff: 'Online System', at: '2026-11-02 16:10' },
-              { action: 'No-Show', detail: 'Marked No-Show; compensation retained under BR-01', requestedBy: 'Reception', staff: 'Khôi Nguyễn', at: '2026-11-13 12:00' }
+              { action: 'No-Show', detail: 'Marked No-Show; compensation retained under B4.2', requestedBy: 'Reception', staff: 'Khôi Nguyễn', at: '2026-11-13 12:00' }
             ]
           }
         ],
@@ -1037,7 +1037,7 @@
         }
       }
 
-      // Active agent allotment quota reserved (BR-09)
+      // Active agent allotment quota reserved (B2.3)
       let allotmentQty = 0;
       for (const ag of targetState.agents) {
         if (ag.status === 'Active' && ag.contractType === 'Allotment' && ag.roomType === rt.id) {
@@ -1118,7 +1118,7 @@
       return `BK-2026-${String(maxSeq + 1).padStart(4, '0')}`;
     }
 
-    // Async Promise Mutex Lock for transactional booking & SC-02 concurrency test (NFR-02)
+    // Async Promise Mutex Lock for transactional booking & B4.1 concurrency test (B4.1)
     class AsyncMutex {
       constructor() { this.queue = Promise.resolve(); }
       runExclusive(task) {
@@ -1295,19 +1295,19 @@
       syncDraftInputs();
       const d = ui.bookingDraft;
       if (!d.guestName.trim() || !d.phone.trim() || !d.email.trim()) {
-        showToast(ui.lang === 'vi' ? 'Vui lòng điền đầy đủ Tên khách, SĐT và Email (FR-02).' : 'Please complete required guest Name, Phone, and Email (FR-02).', 'error');
+        showToast(ui.lang === 'vi' ? 'Vui lòng điền đầy đủ Tên khách, SĐT và Email (B1.2).' : 'Please complete required guest Name, Phone, and Email (B1.2).', 'error');
         return;
       }
 
       const blMatch = checkBlacklist(state, { name: d.guestName, phone: d.phone, email: d.email });
       if (blMatch && !forceStaffOverride) {
-        showToast(ui.lang === 'vi' ? 'Khách thuộc danh sách đen! Không thể tự đặt (BR-08).' : 'Guest is blacklisted! Self-booking blocked (BR-08).', 'error');
+        showToast(ui.lang === 'vi' ? 'Khách thuộc danh sách đen! Không thể tự đặt (B3.1).' : 'Guest is blacklisted! Self-booking blocked (B3.1).', 'error');
         render();
         return;
       }
 
       await bookingMutex.runExclusive(async () => {
-        // Re-verify Step 2 availability inside transaction lock (NFR-02)
+        // Re-verify Step 2 availability inside transaction lock (B4.1)
         const recheck = checkAvailabilityRange(state, ui.search.roomType, ui.search.checkIn, ui.search.nights, ui.search.qty);
         if (!recheck.available) {
           showToast(ui.lang === 'vi' ? 'Phòng vừa hết trong khi xử lý giao dịch! Vui lòng kiểm tra lại.' : 'Availability changed concurrently. Please re-check Step 2.', 'error');
@@ -1321,7 +1321,7 @@
         if (ui.search.source === 'Agent Free Sale') {
           const fs = state.agents.find(a => a.contractType === 'Free Sale');
           if (fs && fs.status !== 'Active') {
-            showToast(ui.lang === 'vi' ? 'Hợp đồng Free Sale hiện đã bị tạm ngừng bởi quản lý (BR-09).' : 'Free Sale contract is currently Stopped by manager (BR-09).', 'error');
+            showToast(ui.lang === 'vi' ? 'Hợp đồng Free Sale hiện đã bị tạm ngừng bởi quản lý (B2.3).' : 'Free Sale contract is currently Stopped by manager (B2.3).', 'error');
             return;
           }
         }
@@ -1395,7 +1395,7 @@
       b.reconfirmed = true;
       b.history.push({
         action: 'Reconfirmed',
-        detail: 'Guest reconfirmed stay prior to arrival (FR-14 / BR-05)',
+        detail: 'Guest reconfirmed stay prior to arrival (B7.1 / B7.1)',
         requestedBy: b.guestName,
         staff: t(`roles.${ui.role}`),
         at: nowStamp()
@@ -1417,7 +1417,7 @@
           b.status = 'Expired (18:00 Cutoff)';
           b.history.push({
             action: 'Auto-Released (18:00)',
-            detail: `Non-guaranteed hold expired at ${state.policies.holdUntilTime} cutoff (FR-18 / BR-02). ${b.qty} ${b.roomType} returned to sellable inventory.`,
+            detail: `Non-guaranteed hold expired at ${state.policies.holdUntilTime} cutoff (B7.5 / B4.3). ${b.qty} ${b.roomType} returned to sellable inventory.`,
             requestedBy: 'System Timer',
             staff: 'Auto Scheduler',
             at: nowStamp()
@@ -1440,12 +1440,12 @@
       if (ui.availabilityCheck) runStep2Check(false);
       render();
 
-      // Check matching waitlist guests (BR-07)
+      // Check matching waitlist guests (B3.5)
       const matchingWL = state.waitlist.filter(w => w.status === 'Waiting' && w.checkIn === targetDate);
       if (matchingWL.length > 0) {
         showToast(ui.lang === 'vi'
-          ? `Đã giải phóng ${freedRooms} phòng! Có ${matchingWL.length} khách chờ phù hợp cần liên hệ ưu tiên (BR-07).`
-          : `Released ${freedRooms} rooms! ${matchingWL.length} Waitlist guest(s) match ${targetDate} (BR-07).`, 'success');
+          ? `Đã giải phóng ${freedRooms} phòng! Có ${matchingWL.length} khách chờ phù hợp cần liên hệ ưu tiên (B3.5).`
+          : `Released ${freedRooms} rooms! ${matchingWL.length} Waitlist guest(s) match ${targetDate} (B3.5).`, 'success');
       } else {
         showToast(ui.lang === 'vi'
           ? `Đã tự động giải phóng ${releasedCount} phiếu (${freedRooms} phòng).`
@@ -1462,7 +1462,7 @@
       pending.forEach(b => {
         b.history.push({
           action: 'Reminder Email Sent',
-          detail: `Sent automated reconfirmation reminder (deadline ${b.reconfirmDeadline}; FR-14)`,
+          detail: `Sent automated reconfirmation reminder (deadline ${b.reconfirmDeadline}; B7.1)`,
           requestedBy: 'System Timer',
           staff: t(`roles.${ui.role}`),
           at: nowStamp()
@@ -1485,7 +1485,7 @@
           <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <h3 class="text-base font-semibold text-slate-900">${ui.lang === 'vi' ? 'Sửa đổi đặt phòng' : 'Modify Booking'} · <span class="tabular-nums">${esc(b.bookingNo)}</span></h3>
-              <p class="text-xs text-slate-500 mt-0.5">${esc(b.guestName)} · ${ui.lang === 'vi' ? 'Bắt buộc kiểm tra lại công thức Bước 2 (FR-15)' : 'Re-runs Step 2 availability formula before saving (FR-15)'}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${esc(b.guestName)} · ${ui.lang === 'vi' ? 'Bắt buộc kiểm tra lại công thức Bước 2 (B7.2)' : 'Re-runs Step 2 availability formula before saving (B7.2)'}</p>
             </div>
             <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">✕</button>
           </div>
@@ -1514,7 +1514,7 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">${ui.lang === 'vi' ? 'Người yêu cầu thay đổi (BR-06)' : 'Requested By (BR-06)'}</label>
+              <label class="block text-xs font-medium text-slate-600 mb-1">${ui.lang === 'vi' ? 'Người yêu cầu thay đổi (B7.4)' : 'Requested By (B7.4)'}</label>
               <input id="mod-reqby" type="text" value="${esc(b.guestName)}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
           </div>
@@ -1537,7 +1537,7 @@
       const newResType = document.getElementById('mod-restype').value;
       const reqBy = document.getElementById('mod-reqby').value.trim() || b.guestName;
 
-      // Exclude current booking when re-running Step 2 availability check (FR-15)
+      // Exclude current booking when re-running Step 2 availability check (B7.2)
       const check = checkAvailabilityRange(state, newRoomType, newCheckIn, newNights, newQty, bookingNo);
       const fb = document.getElementById('mod-check-feedback');
       if (!check.available) {
@@ -1596,7 +1596,7 @@
           </div>
           <div class="mt-4 space-y-3 text-sm">
             <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1">
-              <div class="font-semibold">${ui.lang === 'vi' ? 'Thông báo phí hủy (FR-16 / BR-10)' : 'Cancellation Fee Notice (FR-16 / BR-10)'}</div>
+              <div class="font-semibold">${ui.lang === 'vi' ? 'Thông báo phí hủy (B7.3 / B7.3)' : 'Cancellation Fee Notice (B7.3 / B7.3)'}</div>
               <div>${ui.lang === 'vi' ? 'Loại đặt phòng:' : 'Reservation Type:'} <strong>${esc(b.reservationType)}</strong> · ${ui.lang === 'vi' ? 'Tổng giá trị:' : 'Total:'} <strong class="tabular-nums">${formatVND(b.totalAmount)}</strong></div>
               <div>${ui.lang === 'vi' ? `Phí hủy (${b.reservationType === 'Guaranteed' ? feePercent + '%' : '0% - Không đảm bảo'}):` : `Cancellation Fee (${b.reservationType === 'Guaranteed' ? feePercent + '%' : '0% - Non-guaranteed'}):`} <strong class="tabular-nums text-red-700">${formatVND(feeAmount)}</strong></div>
             </div>
@@ -1605,7 +1605,7 @@
               <input id="cancel-reason" type="text" value="${ui.lang === 'vi' ? 'Khách thay đổi lịch trình' : 'Guest changed travel schedule'}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">${ui.lang === 'vi' ? 'Người yêu cầu hủy (BR-06)' : 'Requested By (BR-06)'}</label>
+              <label class="block text-xs font-medium text-slate-600 mb-1">${ui.lang === 'vi' ? 'Người yêu cầu hủy (B7.4)' : 'Requested By (B7.4)'}</label>
               <input id="cancel-reqby" type="text" value="${esc(b.guestName)}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
           </div>
@@ -1626,14 +1626,14 @@
       b.status = 'Cancelled';
       b.history.push({
         action: 'Cancelled',
-        detail: `Reason: ${reason}. Cancellation fee: ${formatVND(feeAmount)} (BR-10). Freed ${b.qty} ${b.roomType}.`,
+        detail: `Reason: ${reason}. Cancellation fee: ${formatVND(feeAmount)} (B7.3). Freed ${b.qty} ${b.roomType}.`,
         requestedBy: reqBy,
         staff: t(`roles.${ui.role}`),
         at: nowStamp()
       });
       addAuditLog(t(`roles.${ui.role}`), 'BOOKING_CANCEL', `${bookingNo} cancelled (${b.qty} ${b.roomType}); fee ${formatVND(feeAmount)}`);
 
-      // Priority waitlist matching check (BR-07)
+      // Priority waitlist matching check (B3.5)
       const matches = state.waitlist.filter(w => w.status === 'Waiting' && w.roomType === b.roomType && w.checkIn === b.checkIn);
       matches.forEach(w => {
         const av = checkAvailabilityRange(state, w.roomType, w.checkIn, w.nights, w.qty);
@@ -1648,7 +1648,7 @@
       if (matches.length > 0) {
         showToast(ui.lang === 'vi'
           ? `Đã hủy ${bookingNo}. Có ${matches.length} khách chờ phù hợp (${matches.map(m => m.guestName).join(', ')}) — ưu tiên liên hệ ngay!`
-          : `Cancelled ${bookingNo}. ${matches.length} Waitlist match(es) highlighted for priority contact (BR-07)!`, 'success');
+          : `Cancelled ${bookingNo}. ${matches.length} Waitlist match(es) highlighted for priority contact (B3.5)!`, 'success');
       } else {
         showToast(`${bookingNo} ${ui.lang === 'vi' ? 'đã được hủy và giải phóng phòng.' : 'cancelled & rooms released.'}`, 'info');
       }
@@ -1733,7 +1733,7 @@
       render();
     }
 
-    // Reception Actions (FR-18, FR-19)
+    // Reception Actions (B7.5, B8.1)
     function logReceptionEvent(type, bookingNo = null) {
       const dateStr = ui.receptionDate;
       if (!state.receptionMetrics[dateStr]) {
@@ -1758,7 +1758,7 @@
           b.history.push({
             action: 'No-Show',
             detail: b.reservationType === 'Guaranteed'
-              ? `Marked No-Show; hotel retains compensation per BR-01 / FR-18.`
+              ? `Marked No-Show; hotel retains compensation per B4.2 / B7.5.`
               : `Marked No-Show (Non-guaranteed).`,
             requestedBy: 'Reception',
             staff: t(`roles.${ui.role}`),
@@ -1811,7 +1811,7 @@
       render();
     }
 
-    // SC-02 Concurrency Integrity Test (50 simultaneous requests through AsyncMutex)
+    // B4.1 Concurrency Integrity Test (50 simultaneous requests through AsyncMutex)
     async function runConcurrencyTest50() {
       if (ui.sc02Running) return;
       ui.sc02Running = true;
@@ -1898,7 +1898,7 @@
           <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                ${isVi ? 'Thư xác nhận tự động (FR-12)' : 'Automated Confirmation Email (FR-12)'}
+                ${isVi ? 'Thư xác nhận tự động (B5.1)' : 'Automated Confirmation Email (B5.1)'}
               </span>
               <h3 class="text-lg font-bold text-slate-900 mt-2">${isVi ? 'Phiếu Xác Nhận Đặt Phòng' : 'Hotel Booking Confirmation'}</h3>
               <p class="text-xs text-slate-500 mt-0.5">To: ${esc(b.email)} · ${esc(b.createdAt)}</p>
@@ -1916,7 +1916,7 @@
               <div class="font-semibold text-blue-700 mt-0.5">${esc(t(`statusLabels.${b.status}`))}</div>
             </div>
             <div>
-              <div class="text-slate-500">${isVi ? 'Hạn khẳng định lại (BR-05)' : 'Reconfirm Deadline (BR-05)'}</div>
+              <div class="text-slate-500">${isVi ? 'Hạn khẳng định lại (B7.1)' : 'Reconfirm Deadline (B7.1)'}</div>
               <div class="font-semibold text-slate-900 tabular-nums mt-0.5">${esc(b.reconfirmDeadline)}</div>
             </div>
           </div>
@@ -1962,7 +1962,7 @@
           <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <h3 class="text-base font-semibold text-slate-900">${isVi ? 'Lịch sử thay đổi & Kiểm toán' : 'Booking Change & Audit History'} · <span class="tabular-nums">${esc(b.bookingNo)}</span></h3>
-              <p class="text-xs text-slate-500 mt-0.5">${esc(b.guestName)} (FR-17 / BR-06 / NFR-04)</p>
+              <p class="text-xs text-slate-500 mt-0.5">${esc(b.guestName)} (B7.4)</p>
             </div>
             <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">✕</button>
           </div>
@@ -2097,7 +2097,7 @@
       const selectedTier = tiers.find(x => x.id === d.rateTier) || tiers[0];
       const checkOutDate = addDays(s.checkIn, s.nights);
 
-      // Stepper bar (SC-04: <= 5 steps)
+      // Stepper bar (UC1–UC5: <= 5 steps)
       const stepperHtml = `
         <ol class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
           ${steps.map((label, idx) => {
@@ -2210,7 +2210,7 @@
       const agentBanner = ui.role === 'agent' ? `
         <div class="mb-5 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <strong>${isVi ? 'Quỹ phòng Đại lý (FR-03 / BR-09):' : 'Travel Agent Contracts (FR-03 / BR-09):'}</strong>
+            <strong>${isVi ? 'Quỹ phòng Đại lý (B2.3):' : 'Travel Agent Contracts (B2.3):'}</strong>
             ${state.agents.map(a => `${esc(a.name)} [${esc(a.contractType)} · ${esc(a.roomType)} · ${a.contractType === 'Allotment' ? a.quota + ' rooms' : 'Unlimited'} · ${esc(a.status)}]`).join(' | ')}
           </div>
         </div>
@@ -2932,7 +2932,7 @@
       const p = state.policies;
       const densityRt = ui.densityRoomType;
 
-      // 30-day November 2026 density heatmap (FR-13)
+      // 30-day November 2026 density heatmap (B6.1)
       const densityCells = Array.from({ length: 30 }, (_, idx) => {
         const day = idx + 1;
         const dateStr = `2026-11-${String(day).padStart(2, '0')}`;
@@ -2965,13 +2965,13 @@
         </tr>
       `).join('');
 
-      // SC-02 result display
+      // B4.1 result display
       const sc = ui.sc02Result;
       const scHtml = sc ? `
         <div class="mt-4 p-4 rounded-xl border ${sc.passed ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'} space-y-2 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-sm ${sc.passed ? 'text-emerald-900' : 'text-red-900'}">
-              ${sc.passed ? (isVi ? 'ĐẠT SC-02 & NFR-01: 0 phòng bị đặt vượt!' : 'SC-02 & NFR-01 PASSED: Zero Overbooking!') : 'SC-02 FAILED'}
+              ${sc.passed ? (isVi ? 'ĐẠT B4.1: 0 phòng bị đặt vượt!' : 'B4.1 PASSED: Zero Overbooking!') : 'B4.1 FAILED'}
             </span>
             <span class="font-mono text-slate-700">${sc.elapsedMs} ms (≤ 3000 ms)</span>
           </div>
@@ -2993,7 +2993,7 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${esc(t('manager.sub'))}</p>
         </div>
 
-        <!-- Monthly Density Heatmap (FR-13) -->
+        <!-- Monthly Density Heatmap (B6.1) -->
         <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 mb-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 class="text-sm font-semibold text-slate-900">${esc(t('manager.densityTitle'))}</h3>
@@ -3051,7 +3051,7 @@
           </section>
         </div>
 
-        <!-- SC-02 Concurrency Test & Agent Contracts -->
+        <!-- B4.1 Concurrency Test & Agent Contracts -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
           <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
             <h3 class="text-sm font-semibold text-slate-900">${esc(t('manager.sc02Title'))}</h3>
@@ -3082,7 +3082,7 @@
           </section>
         </div>
 
-        <!-- Audit Log (NFR-04) -->
+        <!-- Audit Log (B7.4) -->
         <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
           <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 font-semibold text-sm text-slate-900">${esc(t('manager.auditTitle'))}</div>
           <div class="max-h-64 overflow-y-auto divide-y divide-slate-200 text-xs">
